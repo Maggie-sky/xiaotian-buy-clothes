@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#ff6fb5">
+<title>逛街比价小助手</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=ZCOOL+KuaiLe&family=Comic+Neue:wght@700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.svg">
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+<header class="app-header">
+<div class="brand kawaii-title">助力小天买新衣 ✨👗💕</div>
+<div class="actions">
+<span id="persistBadge" class="persist-badge">正在申请持久化…</span>
+<button id="importBtn" class="secondary">导入数据</button>
+<button id="exportBtn" class="secondary">导出数据</button>
+</div>
+</header>
+<section class="welcome">
+  <div class="welcome-bubble">欢迎来到比价小助手 <span class="heart">💖</span><span class="smile">😊</span></div>
+</section>
+<main class="app-main">
+<section class="card upload-card">
+<div class="card-title">添加商品</div>
+<div class="form-grid">
+<label class="form-field">
+<span>图片 📷</span>
+<input id="imageInput" type="file" accept="image/*" capture="environment" multiple>
+</label>
+<label class="form-field">
+<span>品牌 🛍️</span>
+<input id="brandInput" type="text" placeholder="例如：某某品牌">
+</label>
+<label class="form-field">
+<span>款式 👗</span>
+<input id="styleInput" type="text" placeholder="例如：毛衣、连衣裙">
+</label>
+<label class="form-field">
+<span>价格（RMB）💰</span>
+<div class="price-row">
+<input id="priceInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+</div>
+</label>
+<label class="form-field">
+<span>地点 📍</span>
+<input id="locationInput" type="text" placeholder="店名或商场">
+</label>
+<label class="form-field full">
+<span>备注 🧵</span>
+<textarea id="notesInput" rows="2" placeholder="版型、面料、试穿感受等"></textarea>
+</label>
+<div class="form-actions">
+<button id="addBtn" class="primary heart-btn">确认添加新战袍～</button>
+<button id="previewBtn" class="secondary">预览</button>
+<button id="locateBtn" class="secondary">定位</button>
+</div>
+</div>
+</section>
+<section class="toolbar">
+<div class="tabs">
+<button class="tab active" data-tab="list">清单</button>
+<button class="tab" data-tab="compare">比价</button>
+</div>
+<div class="filters">
+<select id="styleFilter"><option value="">全部款式</option></select>
+<select id="sortSelect">
+<option value="time_desc">按时间新→旧</option>
+<option value="price_asc">价格低→高</option>
+<option value="price_desc">价格高→低</option>
+<option value="brand_asc">品牌A→Z</option>
+<option value="location_asc">地点A→Z</option>
+</select>
+<button id="shareSummaryBtn" class="secondary">分享汇总</button>
+<button id="exportDocxBtn" class="secondary">导出 Word</button>
+</div>
+</section>
+<section id="listTab" class="tab-panel active">
+<div id="cardsContainer" class="cards-grid"></div>
+</section>
+<section id="compareTab" class="tab-panel">
+<div id="summaryContainer" class="summary"></div>
+<table class="table">
+<thead>
+<tr>
+<th>款式</th>
+<th>数量</th>
+<th>最低价</th>
+<th>最高价</th>
+<th>平均价</th>
+</tr>
+</thead>
+<tbody id="compareBody"></tbody>
+</table>
+</section>
+</main>
+<input id="importFile" type="file" accept="application/json" hidden>
+<script src="./app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+  })
+}
+</script>
+<div id="previewModal" class="modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box">
+    <div class="modal-title">预览</div>
+    <div id="previewInfo" class="preview-info"></div>
+    <div class="viewer">
+      <button id="modalPrev" class="nav-btn">←</button>
+      <div id="previewStage" class="stage">
+        <img id="previewImg" />
+      </div>
+      <button id="modalNext" class="nav-btn">→</button>
+      <div id="previewIndex" class="preview-index"></div>
+    </div>
+    <div class="modal-actions">
+      <button id="modalClose" class="primary">关闭</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
