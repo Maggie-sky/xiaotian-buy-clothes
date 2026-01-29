@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shop-compare-v1'
+﻿const CACHE_NAME = 'shop-compare-v1'
 const CORE_ASSETS = [
   './',
   './index.html',

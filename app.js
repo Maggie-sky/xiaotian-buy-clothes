@@ -1,4 +1,4 @@
-const state = { items: [], filterStyle: "", sort: "time_desc", geo: null, previewList: [], previewIndex: 0, scale: 1, offsetX: 0, offsetY: 0, pointers: {}, db: null }
+﻿const state = { items: [], filterStyle: "", sort: "time_desc", geo: null, previewList: [], previewIndex: 0, scale: 1, offsetX: 0, offsetY: 0, pointers: {}, db: null }
 
 const els = {}
 
